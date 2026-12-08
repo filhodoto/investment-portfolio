@@ -42,7 +42,7 @@ export function InvestmentTable({
             <th scope="col" className="px-4 py-3 text-left">
               Type
             </th>
-            <th scope="col" className="px-4 py-3 text-left">
+            <th scope="col" className="px-4 py-3 text-left whitespace-nowrap">
               Status
             </th>
             <th scope="col" className="px-4 py-3 text-left">
@@ -96,7 +96,7 @@ export function InvestmentTable({
               <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
                 {investment.typology}
               </td>
-              <td className="px-4 py-3">
+              <td className="px-4 py-3 whitespace-nowrap">
                 <InvestmentStatusBadge status={investment.status} />
               </td>
               <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
