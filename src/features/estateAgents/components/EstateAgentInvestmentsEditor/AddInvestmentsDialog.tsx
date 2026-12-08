@@ -63,10 +63,10 @@ export function AddInvestmentsDialog({
       description={`Choose existing investments to associate with ${agentName}.`}
       footer={
         <>
-          <Button variant="secondary" onClick={handleClose} disabled={submitting}>
+          <Button type="button" variant="secondary" onClick={handleClose} disabled={submitting}>
             Cancel
           </Button>
-          <Button onClick={handleSubmit} loading={submitting} disabled={count === 0}>
+          <Button type="button" onClick={handleSubmit} loading={submitting} disabled={count === 0}>
             {count === 0
               ? 'Link investments'
               : `Link ${count} ${count === 1 ? 'investment' : 'investments'}`}
@@ -74,7 +74,14 @@ export function AddInvestmentsDialog({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      {/* This dialog can be rendered inside a form (the edit modal), so stop
+          Enter from implicitly submitting that outer form. */}
+      <div
+        className="flex flex-col gap-3"
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') event.preventDefault()
+        }}
+      >
         <SearchInput
           value={search}
           onChange={setSearch}

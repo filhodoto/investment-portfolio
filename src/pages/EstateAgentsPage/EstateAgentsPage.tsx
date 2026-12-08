@@ -23,7 +23,10 @@ import {
   useEstateAgents,
   useUpdateEstateAgent,
 } from '@/features/estateAgents/hooks/useEstateAgents'
-import { useInvestments } from '@/features/investments/hooks/useInvestments'
+import {
+  useAssignEstateAgentToInvestments,
+  useInvestments,
+} from '@/features/investments/hooks/useInvestments'
 import { toErrorMessage } from '@/lib/utils'
 import { EstateAgentTable } from '@/pages/EstateAgentsPage/EstateAgentTable'
 import {
@@ -41,6 +44,7 @@ export function EstateAgentsPage() {
   const createAgent = useCreateEstateAgent()
   const updateAgent = useUpdateEstateAgent()
   const deleteAgent = useDeleteEstateAgent()
+  const assignEstateAgent = useAssignEstateAgentToInvestments()
 
   const [filters, setFilters] = useState<EstateAgentFilters>(EMPTY_ESTATE_AGENT_FILTERS)
   const [editing, setEditing] = useState<EstateAgent | null>(null)
@@ -58,6 +62,27 @@ export function EstateAgentsPage() {
     () => filterEstateAgents(agents ?? [], filters),
     [agents, filters],
   )
+
+  // Investments for the agent currently open in the edit modal.
+  const editingLinkedInvestments = useMemo(
+    () =>
+      editing ? investments.filter((investment) => investment.estate_agent_id === editing.id) : [],
+    [investments, editing],
+  )
+  const editingAvailableInvestments = useMemo(
+    () =>
+      editing ? investments.filter((investment) => investment.estate_agent_id !== editing.id) : [],
+    [investments, editing],
+  )
+
+  const handleAddInvestments = async (investmentIds: string[]) => {
+    if (!editing) return
+    await assignEstateAgent.mutateAsync({ investmentIds, estateAgentId: editing.id })
+  }
+
+  const handleRemoveInvestment = async (investmentId: string) => {
+    await assignEstateAgent.mutateAsync({ investmentIds: [investmentId], estateAgentId: null })
+  }
 
   const hasCriteria = hasEstateAgentCriteria(filters)
 
@@ -156,6 +181,11 @@ export function EstateAgentsPage() {
           submitLabel={editing ? 'Save changes' : 'Create estate agent'}
           onSubmit={handleSubmit}
           onCancel={closeForm}
+          linkedInvestments={editingLinkedInvestments}
+          availableInvestments={editingAvailableInvestments}
+          onAddInvestments={handleAddInvestments}
+          onRemoveInvestment={handleRemoveInvestment}
+          investmentsSubmitting={assignEstateAgent.isPending}
         />
       </Modal>
 

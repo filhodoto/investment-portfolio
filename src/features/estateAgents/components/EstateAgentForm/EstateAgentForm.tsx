@@ -11,8 +11,9 @@ import {
   type EstateAgentFormErrors,
   type EstateAgentFormState,
 } from '@/features/estateAgents/components/EstateAgentForm/form'
+import { EstateAgentInvestmentsEditor } from '@/features/estateAgents/components/EstateAgentInvestmentsEditor'
 import { toErrorMessage } from '@/lib/utils'
-import type { EstateAgent, EstateAgentInput } from '@/types/models'
+import type { EstateAgent, EstateAgentInput, Investment } from '@/types/models'
 
 export interface EstateAgentFormProps {
   agent?: EstateAgent | null
@@ -20,6 +21,13 @@ export interface EstateAgentFormProps {
   submitLabel?: string
   onSubmit: (input: EstateAgentInput) => Promise<void> | void
   onCancel: () => void
+  /** Investments linked to the agent, shown when editing an existing agent. */
+  linkedInvestments?: Investment[]
+  /** Investments that can still be attached to the agent. */
+  availableInvestments?: Investment[]
+  onAddInvestments?: (investmentIds: string[]) => Promise<void>
+  onRemoveInvestment?: (investmentId: string) => Promise<void>
+  investmentsSubmitting?: boolean
 }
 
 export function EstateAgentForm({
@@ -28,6 +36,11 @@ export function EstateAgentForm({
   submitLabel = 'Save estate agent',
   onSubmit,
   onCancel,
+  linkedInvestments = [],
+  availableInvestments = [],
+  onAddInvestments,
+  onRemoveInvestment,
+  investmentsSubmitting = false,
 }: EstateAgentFormProps) {
   const [form, setForm] = useState<EstateAgentFormState>(() => toEstateAgentFormState(agent))
   const [errors, setErrors] = useState<EstateAgentFormErrors>({})
@@ -96,6 +109,20 @@ export function EstateAgentForm({
         value={form.notes}
         onChange={(notes) => set('notes', notes)}
       />
+
+      {agent && onAddInvestments && onRemoveInvestment && (
+        <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Investments</h3>
+          <EstateAgentInvestmentsEditor
+            agentName={agent.name}
+            linkedInvestments={linkedInvestments}
+            availableInvestments={availableInvestments}
+            onAdd={onAddInvestments}
+            onRemove={onRemoveInvestment}
+            disabled={investmentsSubmitting}
+          />
+        </div>
+      )}
 
       {submitError && <Alert>{submitError}</Alert>}
 

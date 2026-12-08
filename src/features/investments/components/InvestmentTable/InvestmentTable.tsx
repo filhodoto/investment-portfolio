@@ -56,6 +56,9 @@ export function InvestmentTable({
               direction={direction}
               onSort={onSort}
             />
+            <th scope="col" className="px-4 py-3 text-left">
+              Estate agent
+            </th>
             <SortableHeader
               field="expected_earnings"
               label="Expected"
@@ -66,9 +69,6 @@ export function InvestmentTable({
             />
             <th scope="col" className="px-4 py-3 text-left">
               Lawyer
-            </th>
-            <th scope="col" className="px-4 py-3 text-left">
-              Estate agent
             </th>
             <SortableHeader
               field="created_at"
@@ -112,14 +112,6 @@ export function InvestmentTable({
               <td className="px-4 py-3 text-right whitespace-nowrap tabular-nums text-slate-700 dark:text-slate-300">
                 {formatCurrency(investment.asking_price)}
               </td>
-              <td className="px-4 py-3 text-right font-medium whitespace-nowrap tabular-nums text-emerald-700 dark:text-emerald-400">
-                {formatCurrency(investment.expected_earnings)}
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
-                {investment.lawyer?.name ?? (
-                  <span className="text-slate-400 dark:text-slate-500">—</span>
-                )}
-              </td>
               <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
                 {investment.estate_agent ? (
                   <Link
@@ -129,6 +121,14 @@ export function InvestmentTable({
                     {investment.estate_agent.name}
                   </Link>
                 ) : (
+                  <span className="text-slate-400 dark:text-slate-500">—</span>
+                )}
+              </td>
+              <td className="px-4 py-3 text-right font-medium whitespace-nowrap tabular-nums text-emerald-700 dark:text-emerald-400">
+                {formatCurrency(investment.expected_earnings)}
+              </td>
+              <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
+                {investment.lawyer?.name ?? (
                   <span className="text-slate-400 dark:text-slate-500">—</span>
                 )}
               </td>

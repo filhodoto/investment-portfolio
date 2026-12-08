@@ -12,6 +12,7 @@ import { ConfirmDialog, Modal } from '@/components/ui/Modal'
 import { LoadingState } from '@/components/ui/Spinner'
 import { getContactHref } from '@/features/estateAgents/contact'
 import { EstateAgentForm } from '@/features/estateAgents/components/EstateAgentForm'
+import { EstateAgentInvestmentsEditor } from '@/features/estateAgents/components/EstateAgentInvestmentsEditor'
 import {
   useDeleteEstateAgent,
   useEstateAgent,
@@ -19,7 +20,6 @@ import {
 } from '@/features/estateAgents/hooks/useEstateAgents'
 import { useAssignEstateAgentToInvestments, useInvestments } from '@/features/investments/hooks/useInvestments'
 import { formatDate, toErrorMessage } from '@/lib/utils'
-import { AddInvestmentsDialog } from '@/pages/EstateAgentDetailPage/AddInvestmentsDialog'
 import { DetailRow } from '@/pages/InvestmentDetailPage/DetailRow'
 import { EMPTY_FILTERS, type EstateAgentInput } from '@/types/models'
 
@@ -35,10 +35,7 @@ export function EstateAgentDetailPage() {
 
   const [isFormOpen, setFormOpen] = useState(false)
   const [isConfirmOpen, setConfirmOpen] = useState(false)
-  const [isAddOpen, setAddOpen] = useState(false)
-  const [selectedInvestmentIds, setSelectedInvestmentIds] = useState<string[]>([])
   const [actionError, setActionError] = useState<string | null>(null)
-  const [addError, setAddError] = useState<string | null>(null)
 
   const linkedInvestments = useMemo(
     () => investments.filter((investment) => investment.estate_agent_id === id),
@@ -64,37 +61,12 @@ export function EstateAgentDetailPage() {
     (investment) => investment.estate_agent_id !== agent.id,
   )
 
-  const openAddInvestments = () => {
-    setAddError(null)
-    setSelectedInvestmentIds([])
-    setAddOpen(true)
+  const handleAddInvestments = async (investmentIds: string[]) => {
+    await assignEstateAgent.mutateAsync({ investmentIds, estateAgentId: agent.id })
   }
 
-  const closeAddInvestments = () => {
-    setAddOpen(false)
-    setSelectedInvestmentIds([])
-  }
-
-  const toggleInvestment = (investmentId: string) => {
-    setSelectedInvestmentIds((previous) =>
-      previous.includes(investmentId)
-        ? previous.filter((id) => id !== investmentId)
-        : [...previous, investmentId],
-    )
-  }
-
-  const handleLinkInvestments = async () => {
-    if (selectedInvestmentIds.length === 0) return
-    setAddError(null)
-    try {
-      await assignEstateAgent.mutateAsync({
-        investmentIds: selectedInvestmentIds,
-        estateAgentId: agent.id,
-      })
-      closeAddInvestments()
-    } catch (linkError) {
-      setAddError(toErrorMessage(linkError))
-    }
+  const handleRemoveInvestment = async (investmentId: string) => {
+    await assignEstateAgent.mutateAsync({ investmentIds: [investmentId], estateAgentId: null })
   }
 
   const handleSubmit = async (input: EstateAgentInput) => {
@@ -191,42 +163,23 @@ export function EstateAgentDetailPage() {
             <CardHeader
               title="Investments"
               actions={
-                <>
-                  <Button variant="ghost" size="sm" onClick={openAddInvestments}>
-                    Add investments
-                  </Button>
-                  <Link
-                    to="/investments"
-                    className="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
-                  >
-                    View all
-                  </Link>
-                </>
+                <Link
+                  to="/investments"
+                  className="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                >
+                  View all
+                </Link>
               }
             />
             <CardBody>
-              {linkedInvestments.length > 0 ? (
-                <ul className="flex flex-col gap-2">
-                  {linkedInvestments.map((investment) => (
-                    <li key={investment.id}>
-                      <Link
-                        to={`/investments/${investment.id}`}
-                        className="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
-                      >
-                        {investment.title}
-                      </Link>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        {[investment.city, investment.typology].filter(Boolean).join(' · ') ||
-                          'No location'}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  No investments linked yet. Use “Add investments” to link existing ones.
-                </p>
-              )}
+              <EstateAgentInvestmentsEditor
+                agentName={agent.name}
+                linkedInvestments={linkedInvestments}
+                availableInvestments={availableInvestments}
+                onAdd={handleAddInvestments}
+                onRemove={handleRemoveInvestment}
+                disabled={assignEstateAgent.isPending}
+              />
             </CardBody>
           </Card>
 
@@ -270,18 +223,6 @@ export function EstateAgentDetailPage() {
         loading={deleteAgent.isPending}
         onConfirm={() => void handleDelete()}
         onCancel={() => setConfirmOpen(false)}
-      />
-
-      <AddInvestmentsDialog
-        open={isAddOpen}
-        agentName={agent.name}
-        investments={availableInvestments}
-        selectedIds={selectedInvestmentIds}
-        submitting={assignEstateAgent.isPending}
-        error={addError}
-        onToggle={toggleInvestment}
-        onSubmit={() => void handleLinkInvestments()}
-        onClose={closeAddInvestments}
       />
     </>
   )

@@ -137,7 +137,8 @@ Open the printed URL, create an account, and you are in.
   **country** filter. Each broker stores a name, website, country and notes.
 - **Estate Agents** — directory with name search plus **country** and **office** filters. Each agent
   stores a name, contact, country, website, office and notes, has its own detail page, and can be
-  linked to investments. Every linked investment is shown as a link to its investment page.
+  linked to investments. Existing investments can be linked or unlinked from the agent's detail page
+  or its edit dialog, and every linked investment is shown as a link to its investment page.
 - **Markdown notes** — investment, lawyer, mortgage-broker and estate-agent notes use a Markdown
   editor with a formatting toolbar and live preview. Notes are stored as plain Markdown in the
   existing text columns and rendered with `react-markdown`; table previews strip the formatting to
