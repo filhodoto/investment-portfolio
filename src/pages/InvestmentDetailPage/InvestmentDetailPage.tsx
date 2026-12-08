@@ -162,6 +162,39 @@ export function InvestmentDetailPage() {
           </Card>
 
           <Card>
+            <CardHeader
+              title="Estate agent"
+              actions={
+                <Link
+                  to="/estate-agents"
+                  className="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                >
+                  Manage
+                </Link>
+              }
+            />
+            <CardBody>
+              {investment.estate_agent ? (
+                <div className="flex flex-col gap-1">
+                  <Link
+                    to={`/estate-agent/${investment.estate_agent.id}`}
+                    className="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                  >
+                    {investment.estate_agent.name}
+                  </Link>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Linked to this investment
+                  </p>
+                </div>
+              ) : (
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  No estate agent assigned. Edit the investment to link one.
+                </p>
+              )}
+            </CardBody>
+          </Card>
+
+          <Card>
             <CardHeader title="Notes" />
             <CardBody>
               {investment.notes ? (

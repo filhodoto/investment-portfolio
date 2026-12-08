@@ -21,6 +21,7 @@ import {
   useInvestments,
   useUpdateInvestment,
 } from '@/features/investments/hooks/useInvestments'
+import { useEstateAgents } from '@/features/estateAgents/hooks/useEstateAgents'
 import { useLawyers } from '@/features/lawyers/hooks/useLawyers'
 import { toErrorMessage } from '@/lib/utils'
 import {
@@ -43,6 +44,7 @@ export function InvestmentsPage() {
   const { data: investments, isLoading, isError, error, refetch, isFetching } =
     useInvestments(queryFilters)
   const { data: lawyers = [] } = useLawyers()
+  const { data: estateAgents = [] } = useEstateAgents()
   const { data: countries = [] } = useInvestmentCountries()
 
   const createInvestment = useCreateInvestment()
@@ -122,6 +124,7 @@ export function InvestmentsPage() {
         <InvestmentFiltersBar
           filters={filters}
           lawyers={lawyers}
+          estateAgents={estateAgents}
           countries={countries}
           onChange={patchFilters}
         />
@@ -135,7 +138,7 @@ export function InvestmentsPage() {
             title={hasCriteria ? 'No investments match your filters' : 'No investments yet'}
             description={
               hasCriteria
-                ? 'Try a different country, widening the price range or clearing the filters above.'
+                ? 'Try a different country or estate agent, widening the price range or clearing the filters above.'
                 : 'File your first property to start tracking prices, lawyers and expected earnings.'
             }
             actionLabel={hasCriteria ? 'Clear filters' : 'Add an investment'}

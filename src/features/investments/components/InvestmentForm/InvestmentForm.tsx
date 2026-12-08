@@ -12,6 +12,7 @@ import {
   type InvestmentFormErrors,
   type InvestmentFormState,
 } from '@/features/investments/components/InvestmentForm/form'
+import { useEstateAgents } from '@/features/estateAgents/hooks/useEstateAgents'
 import { useLawyers } from '@/features/lawyers/hooks/useLawyers'
 import { toErrorMessage } from '@/lib/utils'
 import type {
@@ -37,6 +38,7 @@ export function InvestmentForm({
   onCancel,
 }: InvestmentFormProps) {
   const { data: lawyers = [], isLoading: lawyersLoading } = useLawyers()
+  const { data: estateAgents = [], isLoading: estateAgentsLoading } = useEstateAgents()
   const [form, setForm] = useState<InvestmentFormState>(() => toInvestmentFormState(investment))
   const [errors, setErrors] = useState<InvestmentFormErrors>({})
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -48,6 +50,14 @@ export function InvestmentForm({
   const lawyerOptions = [
     { value: '', label: lawyersLoading ? 'Loading lawyers…' : 'No lawyer assigned' },
     ...lawyers.map((lawyer) => ({ value: lawyer.id, label: lawyer.name })),
+  ]
+
+  const estateAgentOptions = [
+    {
+      value: '',
+      label: estateAgentsLoading ? 'Loading estate agents…' : 'No estate agent assigned',
+    },
+    ...estateAgents.map((agent) => ({ value: agent.id, label: agent.name })),
   ]
 
   const handleSubmit = async (event: FormEvent) => {
@@ -111,6 +121,12 @@ export function InvestmentForm({
           options={lawyerOptions}
           value={form.lawyer_id}
           onChange={(event) => set('lawyer_id', event.target.value)}
+        />
+        <Select
+          label="Estate agent"
+          options={estateAgentOptions}
+          value={form.estate_agent_id}
+          onChange={(event) => set('estate_agent_id', event.target.value)}
         />
       </div>
 

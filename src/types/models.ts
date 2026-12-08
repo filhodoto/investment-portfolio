@@ -89,7 +89,34 @@ export type MortgageBrokerInput = {
   notes?: string | null
 }
 
+export interface EstateAgent {
+  id: string
+  user_id: string
+  name: string
+  contact: string | null
+  country: string | null
+  website: string | null
+  office: string | null
+  notes: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type EstateAgentInput = {
+  name: string
+  contact?: string | null
+  country?: string | null
+  website?: string | null
+  office?: string | null
+  notes?: string | null
+}
+
 export interface InvestmentLawyerRef {
+  id: string
+  name: string
+}
+
+export interface InvestmentEstateAgentRef {
   id: string
   name: string
 }
@@ -108,12 +135,14 @@ export interface Investment {
   expected_earnings: number | null
   area_sqm: number | null
   lawyer_id: string | null
+  estate_agent_id: string | null
   source_url: string | null
   notes: string | null
   created_at: string
   updated_at: string
   /** Embedded via PostgREST select — present on list/detail queries. */
   lawyer: InvestmentLawyerRef | null
+  estate_agent: InvestmentEstateAgentRef | null
 }
 
 export type LawyerInput = {
@@ -137,6 +166,7 @@ export type InvestmentInput = {
   expected_earnings?: number | null
   area_sqm?: number | null
   lawyer_id?: string | null
+  estate_agent_id?: string | null
   source_url?: string | null
   notes?: string | null
 }
@@ -146,6 +176,8 @@ export type InvestmentFilters = {
   typology: InvestmentTypology | 'all'
   status: InvestmentStatus | 'all'
   lawyerId: string | 'all' | 'none'
+  /** Empty = every estate agent. `'none'` selects investments with no agent. */
+  estateAgentIds: string[]
   country: string | 'all'
   /** Free-text, debounced in the filter bar. Empty string = no bound. */
   minPrice: string
@@ -157,7 +189,14 @@ export type InvestmentFilters = {
 /** Filter state that actually narrows the result set (sorting is not a filter). */
 export type InvestmentFilterCriteria = Pick<
   InvestmentFilters,
-  'search' | 'typology' | 'status' | 'lawyerId' | 'country' | 'minPrice' | 'maxPrice'
+  | 'search'
+  | 'typology'
+  | 'status'
+  | 'lawyerId'
+  | 'estateAgentIds'
+  | 'country'
+  | 'minPrice'
+  | 'maxPrice'
 >
 
 export const EMPTY_FILTERS: InvestmentFilters = {
@@ -165,6 +204,7 @@ export const EMPTY_FILTERS: InvestmentFilters = {
   typology: 'all',
   status: 'all',
   lawyerId: 'all',
+  estateAgentIds: [],
   country: 'all',
   minPrice: '',
   maxPrice: '',
@@ -192,6 +232,19 @@ export type MortgageBrokerFilters = {
 export const EMPTY_MORTGAGE_BROKER_FILTERS: MortgageBrokerFilters = {
   search: '',
   country: 'all',
+}
+
+/** Estate agents are filtered in memory like the other reference directories. */
+export type EstateAgentFilters = {
+  search: string
+  country: string | 'all'
+  office: string | 'all'
+}
+
+export const EMPTY_ESTATE_AGENT_FILTERS: EstateAgentFilters = {
+  search: '',
+  country: 'all',
+  office: 'all',
 }
 
 /** Sort fields offered as clickable table headers, with their display labels. */

@@ -19,6 +19,7 @@ export interface InvestmentFormState {
   expected_earnings: string
   area_sqm: string
   lawyer_id: string
+  estate_agent_id: string
   source_url: string
   notes: string
 }
@@ -38,6 +39,7 @@ export function toInvestmentFormState(investment?: Investment | null): Investmen
     expected_earnings: investment?.expected_earnings?.toString() ?? '',
     area_sqm: investment?.area_sqm?.toString() ?? '',
     lawyer_id: investment?.lawyer_id ?? '',
+    estate_agent_id: investment?.estate_agent_id ?? '',
     source_url: investment?.source_url ?? '',
     notes: investment?.notes ?? '',
   }
@@ -84,6 +86,7 @@ export function toInvestmentInput(form: InvestmentFormState): InvestmentInput {
     expected_earnings: toNullableNumber(form.expected_earnings),
     area_sqm: toNullableNumber(form.area_sqm),
     lawyer_id: form.lawyer_id || null,
+    estate_agent_id: form.estate_agent_id || null,
     source_url: form.source_url.trim() || null,
     notes: form.notes.trim() || null,
   }

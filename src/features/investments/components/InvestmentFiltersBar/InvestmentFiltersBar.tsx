@@ -3,10 +3,12 @@ import { useMemo } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Select } from '@/components/ui/Input'
 import { SearchInput } from '@/components/ui/SearchInput'
+import { EstateAgentMultiFilter } from '@/features/investments/components/InvestmentFiltersBar/EstateAgentMultiFilter'
 import { PriceRangeFilter } from '@/features/investments/components/InvestmentFiltersBar/PriceRangeFilter'
 import { STATUS_FILTER_OPTIONS, TYPOLOGY_FILTER_OPTIONS } from '@/features/investments/constants'
 import { clearInvestmentCriteria, hasInvestmentCriteria } from '@/features/investments/filters'
 import type {
+  EstateAgent,
   InvestmentFilters,
   InvestmentStatus,
   InvestmentTypology,
@@ -16,6 +18,7 @@ import type {
 export interface InvestmentFiltersBarProps {
   filters: InvestmentFilters
   lawyers: Lawyer[]
+  estateAgents: EstateAgent[]
   countries: string[]
   onChange: (patch: Partial<InvestmentFilters>) => void
 }
@@ -27,6 +30,7 @@ export interface InvestmentFiltersBarProps {
 export function InvestmentFiltersBar({
   filters,
   lawyers,
+  estateAgents,
   countries,
   onChange,
 }: InvestmentFiltersBarProps) {
@@ -61,7 +65,7 @@ export function InvestmentFiltersBar({
         aria-label="Search investments"
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
         <Select
           label="Status"
           options={STATUS_FILTER_OPTIONS}
@@ -84,6 +88,11 @@ export function InvestmentFiltersBar({
           value={filters.lawyerId}
           onChange={(event) => onChange({ lawyerId: event.target.value })}
           hideLabel
+        />
+        <EstateAgentMultiFilter
+          agents={estateAgents}
+          selected={filters.estateAgentIds}
+          onChange={(estateAgentIds) => onChange({ estateAgentIds })}
         />
         <Select
           label="Country"

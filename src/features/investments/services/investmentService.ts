@@ -4,8 +4,8 @@ import type { Investment, InvestmentFilters, InvestmentInput } from '@/types/mod
 
 const TABLE = 'investments'
 
-/** Embeds the linked lawyer so lists can show the name without a second query. */
-const SELECT = '*, lawyer:lawyers(id, name)'
+/** Embeds the linked lawyer and estate agent so lists can show names without extra queries. */
+const SELECT = '*, lawyer:lawyers(id, name), estate_agent:estate_agents(id, name)'
 
 export async function listInvestments(filters: InvestmentFilters): Promise<Investment[]> {
   let query = supabase.from(TABLE).select(SELECT)
@@ -25,6 +25,24 @@ export async function listInvestments(filters: InvestmentFilters): Promise<Inves
   } else if (filters.lawyerId !== 'all') {
     query = query.eq('lawyer_id', filters.lawyerId)
   }
+
+  // Estate agents support multi-select. An empty selection means "any agent";
+  // the `'none'` sentinel matches investments without an agent.
+  if (filters.estateAgentIds.length > 0) {
+    const includesNone = filters.estateAgentIds.includes('none')
+    const agentIds = filters.estateAgentIds.filter((value) => value !== 'none')
+
+    if (includesNone && agentIds.length > 0) {
+      query = query.or(
+        `estate_agent_id.is.null,estate_agent_id.in.(${agentIds.join(',')})`,
+      )
+    } else if (includesNone) {
+      query = query.is('estate_agent_id', null)
+    } else {
+      query = query.in('estate_agent_id', agentIds)
+    }
+  }
+
   if (filters.country !== 'all') {
     query = query.eq('country', filters.country)
   }
@@ -79,5 +97,18 @@ export async function updateInvestment(id: string, input: InvestmentInput): Prom
 
 export async function deleteInvestment(id: string): Promise<void> {
   const { error } = await supabase.from(TABLE).delete().eq('id', id)
+  if (error) throw error
+}
+
+/** Bulk-link (or unlink) investments from the estate agent detail page. */
+export async function assignEstateAgentToInvestments(
+  investmentIds: string[],
+  estateAgentId: string | null,
+): Promise<void> {
+  if (investmentIds.length === 0) return
+  const { error } = await supabase
+    .from(TABLE)
+    .update({ estate_agent_id: estateAgentId })
+    .in('id', investmentIds)
   if (error) throw error
 }

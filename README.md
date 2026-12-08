@@ -135,9 +135,13 @@ Open the printed URL, create an account, and you are in.
   per-lawyer count of linked deals.
 - **Mortgage Brokers** — directory of brokers you can use to finance deals, with name search and a
   **country** filter. Each broker stores a name, website, country and notes.
-- **Markdown notes** — investment, lawyer and mortgage-broker notes use a Markdown editor with a
-  formatting toolbar and live preview. Notes are stored as plain Markdown in the existing text
-  columns and rendered with `react-markdown`; table previews strip the formatting to stay one line.
+- **Estate Agents** — directory with name search plus **country** and **office** filters. Each agent
+  stores a name, contact, country, website, office and notes, has its own detail page, and can be
+  linked to investments. Every linked investment is shown as a link to its investment page.
+- **Markdown notes** — investment, lawyer, mortgage-broker and estate-agent notes use a Markdown
+  editor with a formatting toolbar and live preview. Notes are stored as plain Markdown in the
+  existing text columns and rendered with `react-markdown`; table previews strip the formatting to
+  stay one line.
 
 ## Data model
 
@@ -145,12 +149,16 @@ Open the printed URL, create an account, and you are in.
 
 **`mortgage_brokers`** — `name` (required), `website`, `country` (nullable), `notes`.
 
+**`estate_agents`** — `name` (required), `contact`, `country`, `website`, `office`, `notes`.
+
 **`investments`** — `title` (required), `address`, `city`, `country`, `typology`
 (`T0`–`T7+`, `House`, `Land`, `Commercial`, `Other`), `status`
 (`researching` → `visiting` → `offer_made` → `due_diligence` → `purchased` / `sold` / `rejected`),
-`asking_price`, `purchase_price`, `expected_earnings`, `area_sqm`, `lawyer_id`, `source_url`, `notes`.
+`asking_price`, `purchase_price`, `expected_earnings`, `area_sqm`, `lawyer_id`, `estate_agent_id`,
+`source_url`, `notes`.
 
-Deleting a lawyer sets the investment's `lawyer_id` to `NULL` — the deal keeps its details.
+Deleting a lawyer or estate agent sets the investment's foreign key to `NULL` — the deal keeps its
+details.
 
 ### Migrations
 
@@ -160,6 +168,8 @@ Deleting a lawyer sets the investment's `lawyer_id` to `NULL` — the deal keeps
 | `20261017000000_lawyers_country.sql` | Adds nullable `lawyers.country` + index (additive) |
 | `20261111000000_investments_country_index.sql` | Adds an index for the investments country filter (additive) |
 | `20261111000001_mortgage_brokers.sql` | Adds the `mortgage_brokers` directory table + RLS (additive) |
+| `20261208000000_estate_agents.sql` | Adds the `estate_agents` directory table, links investments via `estate_agent_id`, RLS (additive) |
+| `20261208000001_seed_estate_agent.sql` | Copies the existing `vaia58@hotmail.*` lawyer into `estate_agents` (idempotent) |
 
 ### Adding a migration later
 

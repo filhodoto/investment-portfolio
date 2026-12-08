@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      estate_agents: {
+        Row: {
+          contact: string | null
+          country: string | null
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          office: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          contact?: string | null
+          country?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          office?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Update: {
+          contact?: string | null
+          country?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          office?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       investments: {
         Row: {
           address: string | null
@@ -22,6 +62,7 @@ export type Database = {
           city: string | null
           country: string
           created_at: string
+          estate_agent_id: string | null
           expected_earnings: number | null
           id: string
           lawyer_id: string | null
@@ -34,6 +75,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           area_sqm?: number | null
@@ -41,6 +83,7 @@ export type Database = {
           city?: string | null
           country?: string
           created_at?: string
+          estate_agent_id?: string | null
           expected_earnings?: number | null
           id?: string
           lawyer_id?: string | null
@@ -60,6 +103,7 @@ export type Database = {
           city?: string | null
           country?: string
           created_at?: string
+          estate_agent_id?: string | null
           expected_earnings?: number | null
           id?: string
           lawyer_id?: string | null
@@ -73,6 +117,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "investments_estate_agent_id_fkey"
+            columns: ["estate_agent_id"]
+            isOneToOne: false
+            referencedRelation: "estate_agents"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "investments_lawyer_id_fkey"
             columns: ["lawyer_id"]
@@ -95,6 +146,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -132,6 +184,7 @@ export type Database = {
           user_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string

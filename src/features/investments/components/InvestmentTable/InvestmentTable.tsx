@@ -33,7 +33,7 @@ export function InvestmentTable({
 }: InvestmentTableProps) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[62rem] border-collapse text-sm">
+      <table className="w-full min-w-[68rem] border-collapse text-sm">
         <thead>
           <tr className="border-b border-slate-200 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400">
             <th scope="col" className="px-5 py-3 text-left">
@@ -66,6 +66,9 @@ export function InvestmentTable({
             />
             <th scope="col" className="px-4 py-3 text-left">
               Lawyer
+            </th>
+            <th scope="col" className="px-4 py-3 text-left">
+              Estate agent
             </th>
             <SortableHeader
               field="created_at"
@@ -114,6 +117,18 @@ export function InvestmentTable({
               </td>
               <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
                 {investment.lawyer?.name ?? (
+                  <span className="text-slate-400 dark:text-slate-500">—</span>
+                )}
+              </td>
+              <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
+                {investment.estate_agent ? (
+                  <Link
+                    to={`/estate-agent/${investment.estate_agent.id}`}
+                    className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    {investment.estate_agent.name}
+                  </Link>
+                ) : (
                   <span className="text-slate-400 dark:text-slate-500">—</span>
                 )}
               </td>

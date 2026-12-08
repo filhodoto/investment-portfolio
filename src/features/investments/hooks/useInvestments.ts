@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import {
+  assignEstateAgentToInvestments,
   createInvestment,
   deleteInvestment,
   getInvestment,
@@ -68,6 +69,23 @@ export function useDeleteInvestment() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => deleteInvestment(id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: investmentKeys.all })
+    },
+  })
+}
+
+/** Used by the estate agent detail page to link a batch of existing investments. */
+export function useAssignEstateAgentToInvestments() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      investmentIds,
+      estateAgentId,
+    }: {
+      investmentIds: string[]
+      estateAgentId: string | null
+    }) => assignEstateAgentToInvestments(investmentIds, estateAgentId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: investmentKeys.all })
     },

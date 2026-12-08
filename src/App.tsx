@@ -4,6 +4,8 @@ import { AppShell } from '@/components/layout/AppShell'
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { isSupabaseConfigured } from '@/lib/env'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { EstateAgentDetailPage } from '@/pages/EstateAgentDetailPage'
+import { EstateAgentsPage } from '@/pages/EstateAgentsPage'
 import { InvestmentDetailPage } from '@/pages/InvestmentDetailPage'
 import { InvestmentsPage } from '@/pages/InvestmentsPage'
 import { LawyersPage } from '@/pages/LawyersPage'
@@ -33,6 +35,8 @@ export function App() {
         <Route path="investments/:id" element={<InvestmentDetailPage />} />
         <Route path="lawyers" element={<LawyersPage />} />
         <Route path="mortgage-brokers" element={<MortgageBrokersPage />} />
+        <Route path="estate-agents" element={<EstateAgentsPage />} />
+        <Route path="estate-agent/:id" element={<EstateAgentDetailPage />} />
         <Route path="404" element={<NotFoundPage />} />
         <Route path="*" element={<Navigate to="/404" replace />} />
       </Route>
