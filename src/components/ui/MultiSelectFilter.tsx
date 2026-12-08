@@ -19,6 +19,20 @@ export interface MultiSelectFilterProps {
   className?: string
 }
 
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
+      <path
+        d="m3.5 8.5 3 3 6-7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 /**
  * Checkbox dropdown shared by every filter bar. It stays open while options are
  * toggled, so several values can be picked in one go.
@@ -72,6 +86,41 @@ export function MultiSelectFilter({
     )
   }
 
+  const renderOption = (option: MultiSelectOption) => {
+    const active = selected.includes(option.value)
+    return (
+      <label
+        key={option.value}
+        className={cn(
+          'flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors',
+          active
+            ? 'bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
+            : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800',
+        )}
+      >
+        <span className="relative flex size-4 shrink-0 items-center justify-center">
+          <input
+            type="checkbox"
+            checked={active}
+            onChange={() => toggle(option.value)}
+            className="peer sr-only"
+          />
+          <span
+            className={cn(
+              'flex size-4 items-center justify-center rounded border transition-colors',
+              'border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800',
+              'peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 peer-focus-visible:ring-offset-1 dark:peer-focus-visible:ring-offset-slate-900',
+              active && 'border-indigo-600 bg-indigo-600 dark:border-indigo-500 dark:bg-indigo-500',
+            )}
+          >
+            <CheckIcon className={cn('size-3 text-white', !active && 'opacity-0')} />
+          </span>
+        </span>
+        <span className="truncate">{option.label}</span>
+      </label>
+    )
+  }
+
   return (
     <div ref={containerRef} className={cn('relative', className)}>
       <button
@@ -106,47 +155,25 @@ export function MultiSelectFilter({
         <div
           role="group"
           aria-label={allLabel}
-          className="absolute z-20 mt-1 max-h-72 w-full min-w-56 overflow-y-auto rounded-lg bg-white p-1 shadow-lg ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700"
+          className="absolute z-20 mt-1.5 max-h-72 w-full min-w-56 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-black/5 dark:border-slate-700 dark:bg-slate-900 dark:ring-black/40"
         >
           {noneOption && (
             <>
-              <label className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
-                <input
-                  type="checkbox"
-                  checked={selected.includes(noneOption.value)}
-                  onChange={() => toggle(noneOption.value)}
-                  className="size-4 accent-indigo-600"
-                />
-                {noneOption.label}
-              </label>
-
+              {renderOption(noneOption)}
               {options.length > 0 && (
                 <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
               )}
             </>
           )}
 
-          {options.map((option) => (
-            <label
-              key={option.value}
-              className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
-            >
-              <input
-                type="checkbox"
-                checked={selected.includes(option.value)}
-                onChange={() => toggle(option.value)}
-                className="size-4 accent-indigo-600"
-              />
-              <span className="truncate">{option.label}</span>
-            </label>
-          ))}
+          {options.map(renderOption)}
 
           {selected.length > 0 && (
             <div className="mt-1 border-t border-slate-100 pt-1 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => onChange([])}
-                className="w-full rounded-md px-2 py-1.5 text-left text-xs font-medium text-indigo-600 hover:bg-slate-50 dark:text-indigo-400 dark:hover:bg-slate-800"
+                className="w-full rounded-lg px-2.5 py-2 text-left text-xs font-medium text-indigo-600 transition-colors hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/50"
               >
                 Clear selection
               </button>

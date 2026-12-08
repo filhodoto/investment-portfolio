@@ -11,7 +11,6 @@ export const ACTIVE_STATUSES: readonly InvestmentStatus[] = [
 export interface DashboardStats {
   active: Investment[]
   pipelineValue: number
-  potentialEarnings: number
   owned: Investment[]
   capitalInvested: number
   byStatus: Array<{ status: InvestmentStatus; count: number }>
@@ -33,7 +32,6 @@ export function computeDashboardStats(investments: Investment[]): DashboardStats
   return {
     active,
     pipelineValue: sumBy(active, (investment) => investment.asking_price),
-    potentialEarnings: sumBy(active, (investment) => investment.expected_earnings),
     owned,
     capitalInvested: sumBy(
       owned,

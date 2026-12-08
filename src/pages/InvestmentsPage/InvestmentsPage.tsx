@@ -139,7 +139,7 @@ export function InvestmentsPage() {
             description={
               hasCriteria
                 ? 'Try a different country or estate agent, widening the price range or clearing the filters above.'
-                : 'File your first property to start tracking prices, lawyers and expected earnings.'
+                : 'File your first property to start tracking prices, lawyers and estate agents.'
             }
             actionLabel={hasCriteria ? 'Clear filters' : 'Add an investment'}
             onAction={hasCriteria ? () => patchFilters(clearInvestmentCriteria()) : openCreate}

@@ -108,25 +108,25 @@ export function InvestmentForm({
           label="Typology"
           options={TYPOLOGY_SELECT_OPTIONS}
           value={form.typology}
-          onChange={(event) => set('typology', event.target.value as InvestmentTypology)}
+          onChange={(value) => set('typology', value as InvestmentTypology)}
         />
         <Select
           label="Status"
           options={STATUS_SELECT_OPTIONS}
           value={form.status}
-          onChange={(event) => set('status', event.target.value as InvestmentStatus)}
+          onChange={(value) => set('status', value as InvestmentStatus)}
         />
         <Select
           label="Lawyer"
           options={lawyerOptions}
           value={form.lawyer_id}
-          onChange={(event) => set('lawyer_id', event.target.value)}
+          onChange={(value) => set('lawyer_id', value)}
         />
         <Select
           label="Estate agent"
           options={estateAgentOptions}
           value={form.estate_agent_id}
-          onChange={(event) => set('estate_agent_id', event.target.value)}
+          onChange={(value) => set('estate_agent_id', value)}
         />
       </div>
 
@@ -153,17 +153,6 @@ export function InvestmentForm({
           value={form.purchase_price}
           error={errors.purchase_price}
           onChange={(event) => set('purchase_price', event.target.value)}
-        />
-        <Input
-          label="Expected earnings"
-          type="number"
-          min={0}
-          step="0.01"
-          placeholder="0"
-          hint="What you expect to make on this deal."
-          value={form.expected_earnings}
-          error={errors.expected_earnings}
-          onChange={(event) => set('expected_earnings', event.target.value)}
         />
         <Input
           label="Area (m²)"

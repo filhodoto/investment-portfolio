@@ -8,6 +8,7 @@ import { EstateAgentDetailPage } from '@/pages/EstateAgentDetailPage'
 import { EstateAgentsPage } from '@/pages/EstateAgentsPage'
 import { InvestmentDetailPage } from '@/pages/InvestmentDetailPage'
 import { InvestmentsPage } from '@/pages/InvestmentsPage'
+import { LawyerDetailPage } from '@/pages/LawyerDetailPage'
 import { LawyersPage } from '@/pages/LawyersPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { MortgageBrokersPage } from '@/pages/MortgageBrokersPage'
@@ -34,6 +35,7 @@ export function App() {
         <Route path="investments" element={<InvestmentsPage />} />
         <Route path="investments/:id" element={<InvestmentDetailPage />} />
         <Route path="lawyers" element={<LawyersPage />} />
+        <Route path="lawyer/:id" element={<LawyerDetailPage />} />
         <Route path="mortgage-brokers" element={<MortgageBrokersPage />} />
         <Route path="estate-agents" element={<EstateAgentsPage />} />
         <Route path="estate-agent/:id" element={<EstateAgentDetailPage />} />

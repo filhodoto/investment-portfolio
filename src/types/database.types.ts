@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.18"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       estate_agents: {
@@ -63,7 +88,6 @@ export type Database = {
           country: string
           created_at: string
           estate_agent_id: string | null
-          expected_earnings: number | null
           id: string
           lawyer_id: string | null
           notes: string | null
@@ -84,7 +108,6 @@ export type Database = {
           country?: string
           created_at?: string
           estate_agent_id?: string | null
-          expected_earnings?: number | null
           id?: string
           lawyer_id?: string | null
           notes?: string | null
@@ -104,7 +127,6 @@ export type Database = {
           country?: string
           created_at?: string
           estate_agent_id?: string | null
-          expected_earnings?: number | null
           id?: string
           lawyer_id?: string | null
           notes?: string | null
@@ -341,6 +363,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

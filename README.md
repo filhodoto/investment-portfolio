@@ -1,7 +1,7 @@
 # Gonçalo Investments
 
-A lightweight SPA for filing and tracking real-estate investments — properties, their costs
-and expected earnings, the lawyers attached to them, and filtering across the whole set.
+A lightweight SPA for filing and tracking real-estate investments — properties, their costs,
+the lawyers attached to them, and filtering across the whole set.
 
 There is **no custom backend**. The React app talks straight to Supabase (Postgres + Auth), and
 all authorization is enforced by Row Level Security policies in the database.
@@ -129,10 +129,11 @@ Open the printed URL, create an account, and you are in.
   paint so there is no flash. Tailwind's class strategy is enabled with
   `@custom-variant dark (&:where(.dark, .dark *));` in `src/styles/globals.css`.
 - **Investments** — multi-select filters for status, typology, lawyer, estate agent and **country**,
-  plus free text and an **asking-price range**; sort by clicking the *Asking*, *Expected* or *Added*
-  column headers. Filtering and sorting are pushed to Postgres (they are part of the React Query key).
+  plus free text and an **asking-price range**; sort by clicking the *Asking* or *Added* column
+  headers. Filtering and sorting are pushed to Postgres (they are part of the React Query key).
 - **Lawyers** — directory with name/email/phone/office search and a multi-select **country** filter,
-  plus a per-lawyer count of linked deals.
+  plus a per-lawyer count of linked deals. Each lawyer has a detail page listing their contact
+  details and linked investments, and the lawyer name on an investment links to it.
 - **Mortgage Brokers** — directory of brokers you can use to finance deals, with name search and a
   multi-select **country** filter. Each broker stores a name, website, country and notes.
 - **Estate Agents** — directory with name search plus multi-select **country** and **office** filters.
@@ -157,7 +158,7 @@ Open the printed URL, create an account, and you are in.
 `T0`–`T7+`, `House`, `Land`, `Commercial`, `Other`; the UI offers `T0`–`T5`), `status` (DB values
 `researching`, `visiting`, `due_diligence`, `offer_made`, `rejected`, `purchased`, `sold`; the UI
 labels them Researching, Visited, Waiting for info, Offer made, Offer Rejected, Purchased, Not
-interested), `asking_price`, `purchase_price`, `expected_earnings`, `area_sqm`, `lawyer_id`,
+interested), `asking_price`, `purchase_price`, `area_sqm`, `lawyer_id`,
 `estate_agent_id`, `source_url`, `notes`.
 
 Deleting a lawyer or estate agent sets the investment's foreign key to `NULL` — the deal keeps its
@@ -173,6 +174,7 @@ details.
 | `20261111000001_mortgage_brokers.sql` | Adds the `mortgage_brokers` directory table + RLS (additive) |
 | `20261208000000_estate_agents.sql` | Adds the `estate_agents` directory table, links investments via `estate_agent_id`, RLS (additive) |
 | `20261208000001_seed_estate_agent.sql` | Copies the existing `vaia58@hotmail.*` lawyer into `estate_agents` (idempotent) |
+| `20261208000002_drop_expected_earnings.sql` | Drops the unused `investments.expected_earnings` column |
 
 ### Adding a migration later
 

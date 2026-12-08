@@ -25,7 +25,6 @@ export function DashboardPage() {
   const {
     active,
     pipelineValue,
-    potentialEarnings,
     owned,
     capitalInvested,
     byStatus,
@@ -52,14 +51,14 @@ export function DashboardPage() {
         <Card>
           <EmptyState
             title="Nothing filed yet"
-            description="Once you add investments, this dashboard will show your pipeline value, expected earnings and progress."
+            description="Once you add investments, this dashboard will show your pipeline value and progress."
             actionLabel="Go to investments"
             onAction={() => void navigate('/investments')}
           />
         </Card>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard
               label="Live opportunities"
               value={String(active.length)}
@@ -69,12 +68,6 @@ export function DashboardPage() {
               label="Pipeline value"
               value={formatCurrency(pipelineValue)}
               hint="Asking prices of live deals"
-            />
-            <StatCard
-              label="Potential earnings"
-              value={formatCurrency(potentialEarnings)}
-              hint="Expected earnings on live deals"
-              tone="positive"
             />
             <StatCard
               label="Capital invested"

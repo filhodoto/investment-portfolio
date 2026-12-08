@@ -16,7 +16,6 @@ export interface InvestmentFormState {
   status: InvestmentStatus
   asking_price: string
   purchase_price: string
-  expected_earnings: string
   area_sqm: string
   lawyer_id: string
   estate_agent_id: string
@@ -36,7 +35,6 @@ export function toInvestmentFormState(investment?: Investment | null): Investmen
     status: investment?.status ?? 'researching',
     asking_price: investment?.asking_price?.toString() ?? '',
     purchase_price: investment?.purchase_price?.toString() ?? '',
-    expected_earnings: investment?.expected_earnings?.toString() ?? '',
     area_sqm: investment?.area_sqm?.toString() ?? '',
     lawyer_id: investment?.lawyer_id ?? '',
     estate_agent_id: investment?.estate_agent_id ?? '',
@@ -50,7 +48,7 @@ export function validateInvestmentForm(form: InvestmentFormState): InvestmentFor
 
   if (!form.title.trim()) errors.title = 'A title is required.'
 
-  for (const field of ['asking_price', 'purchase_price', 'expected_earnings', 'area_sqm'] as const) {
+  for (const field of ['asking_price', 'purchase_price', 'area_sqm'] as const) {
     const raw = form[field].trim()
     if (raw === '') continue
     const parsed = Number(raw)
@@ -83,7 +81,6 @@ export function toInvestmentInput(form: InvestmentFormState): InvestmentInput {
     status: form.status,
     asking_price: toNullableNumber(form.asking_price),
     purchase_price: toNullableNumber(form.purchase_price),
-    expected_earnings: toNullableNumber(form.expected_earnings),
     area_sqm: toNullableNumber(form.area_sqm),
     lawyer_id: form.lawyer_id || null,
     estate_agent_id: form.estate_agent_id || null,

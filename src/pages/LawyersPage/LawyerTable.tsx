@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 import { Button } from '@/components/ui/Button'
 import { CardBody } from '@/components/ui/Card'
 import { markdownToPlainText } from '@/components/ui/Markdown'
@@ -55,7 +57,12 @@ export function LawyerTable({
                 className="transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
               >
                 <td className="px-5 py-3">
-                  <p className="font-medium text-slate-900 dark:text-slate-100">{lawyer.name}</p>
+                  <Link
+                    to={`/lawyer/${lawyer.id}`}
+                    className="font-medium text-slate-900 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400"
+                  >
+                    {lawyer.name}
+                  </Link>
                   {lawyer.notes && (
                     <p className="mt-0.5 line-clamp-1 max-w-72 text-xs text-slate-500 dark:text-slate-400">
                       {markdownToPlainText(lawyer.notes)}

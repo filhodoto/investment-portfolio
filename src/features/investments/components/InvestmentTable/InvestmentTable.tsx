@@ -59,14 +59,6 @@ export function InvestmentTable({
             <th scope="col" className="px-4 py-3 text-left">
               Estate agent
             </th>
-            <SortableHeader
-              field="expected_earnings"
-              label="Expected"
-              align="right"
-              sort={sort}
-              direction={direction}
-              onSort={onSort}
-            />
             <th scope="col" className="px-4 py-3 text-left">
               Lawyer
             </th>
@@ -124,11 +116,15 @@ export function InvestmentTable({
                   <span className="text-slate-400 dark:text-slate-500">—</span>
                 )}
               </td>
-              <td className="px-4 py-3 text-right font-medium whitespace-nowrap tabular-nums text-emerald-700 dark:text-emerald-400">
-                {formatCurrency(investment.expected_earnings)}
-              </td>
               <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
-                {investment.lawyer?.name ?? (
+                {investment.lawyer ? (
+                  <Link
+                    to={`/lawyer/${investment.lawyer.id}`}
+                    className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    {investment.lawyer.name}
+                  </Link>
+                ) : (
                   <span className="text-slate-400 dark:text-slate-500">—</span>
                 )}
               </td>

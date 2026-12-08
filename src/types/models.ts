@@ -64,7 +64,7 @@ export const INVESTMENT_STATUS_TONES: Record<InvestmentStatus, string> = {
 }
 
 /** Columns the investments table can be sorted by. */
-export const INVESTMENT_SORT_FIELDS = ['created_at', 'asking_price', 'expected_earnings'] as const
+export const INVESTMENT_SORT_FIELDS = ['created_at', 'asking_price'] as const
 export type InvestmentSortField = (typeof INVESTMENT_SORT_FIELDS)[number]
 export type SortDirection = 'asc' | 'desc'
 
@@ -142,7 +142,6 @@ export interface Investment {
   status: InvestmentStatus
   asking_price: number | null
   purchase_price: number | null
-  expected_earnings: number | null
   area_sqm: number | null
   lawyer_id: string | null
   estate_agent_id: string | null
@@ -173,7 +172,6 @@ export type InvestmentInput = {
   status: InvestmentStatus
   asking_price?: number | null
   purchase_price?: number | null
-  expected_earnings?: number | null
   area_sqm?: number | null
   lawyer_id?: string | null
   estate_agent_id?: string | null
@@ -265,5 +263,4 @@ export const EMPTY_ESTATE_AGENT_FILTERS: EstateAgentFilters = {
 export const INVESTMENT_SORT_LABELS: Record<InvestmentSortField, string> = {
   created_at: 'Added',
   asking_price: 'Asking',
-  expected_earnings: 'Expected',
 }

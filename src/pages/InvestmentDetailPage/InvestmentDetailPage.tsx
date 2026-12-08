@@ -105,11 +105,6 @@ export function InvestmentDetailPage() {
               <DetailRow label="Purchase price">
                 {formatCurrencyPrecise(investment.purchase_price)}
               </DetailRow>
-              <DetailRow label="Expected earnings">
-                <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                  {formatCurrencyPrecise(investment.expected_earnings)}
-                </span>
-              </DetailRow>
               <DetailRow label="Listing">
                 {investment.source_url ? (
                   <a
@@ -146,9 +141,12 @@ export function InvestmentDetailPage() {
             <CardBody>
               {investment.lawyer ? (
                 <div className="flex flex-col gap-1">
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <Link
+                    to={`/lawyer/${investment.lawyer.id}`}
+                    className="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                  >
                     {investment.lawyer.name}
-                  </p>
+                  </Link>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Linked to this investment
                   </p>
