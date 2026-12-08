@@ -2,7 +2,7 @@ import type { EstateAgent, EstateAgentFilters, Investment } from '@/types/models
 
 /** Estate agents are a small reference list, so filtering happens in memory. */
 export function hasEstateAgentCriteria(filters: EstateAgentFilters): boolean {
-  return filters.search !== '' || filters.country !== 'all' || filters.office !== 'all'
+  return filters.search !== '' || filters.countries.length > 0 || filters.offices.length > 0
 }
 
 export function filterEstateAgents(
@@ -12,8 +12,15 @@ export function filterEstateAgents(
   const term = filters.search.trim().toLowerCase()
 
   return agents.filter((agent) => {
-    if (filters.country !== 'all' && agent.country !== filters.country) return false
-    if (filters.office !== 'all' && agent.office !== filters.office) return false
+    if (
+      filters.countries.length > 0 &&
+      (!agent.country || !filters.countries.includes(agent.country))
+    ) {
+      return false
+    }
+    if (filters.offices.length > 0 && (!agent.office || !filters.offices.includes(agent.office))) {
+      return false
+    }
     if (!term) return true
 
     const haystack: Array<string | null> = [

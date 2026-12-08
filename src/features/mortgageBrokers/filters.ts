@@ -2,7 +2,7 @@ import type { MortgageBroker, MortgageBrokerFilters } from '@/types/models'
 
 /** Mortgage brokers are a small reference list, so filtering happens in memory. */
 export function hasMortgageBrokerCriteria(filters: MortgageBrokerFilters): boolean {
-  return filters.search !== '' || filters.country !== 'all'
+  return filters.search !== '' || filters.countries.length > 0
 }
 
 export function filterMortgageBrokers(
@@ -12,7 +12,12 @@ export function filterMortgageBrokers(
   const term = filters.search.trim().toLowerCase()
 
   return brokers.filter((broker) => {
-    if (filters.country !== 'all' && broker.country !== filters.country) return false
+    if (
+      filters.countries.length > 0 &&
+      (!broker.country || !filters.countries.includes(broker.country))
+    ) {
+      return false
+    }
     if (!term) return true
     return broker.name.toLowerCase().includes(term)
   })

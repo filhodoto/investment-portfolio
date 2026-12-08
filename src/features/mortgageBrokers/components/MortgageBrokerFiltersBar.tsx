@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button'
-import { Select } from '@/components/ui/Input'
+import { MultiSelectFilter } from '@/components/ui/MultiSelectFilter'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { hasMortgageBrokerCriteria } from '@/features/mortgageBrokers/filters'
 import { EMPTY_MORTGAGE_BROKER_FILTERS, type MortgageBrokerFilters } from '@/types/models'
@@ -20,9 +20,9 @@ export function MortgageBrokerFiltersBar({
   onChange,
 }: MortgageBrokerFiltersBarProps) {
   const countryOptions = [
-    { value: 'all', label: 'All countries' },
-    ...countries.map((country) => ({ value: country, label: country })),
-  ]
+    ...filters.countries.filter((country) => !countries.includes(country)),
+    ...countries,
+  ].map((country) => ({ value: country, label: country }))
 
   return (
     <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:px-5 dark:border-slate-800">
@@ -35,13 +35,12 @@ export function MortgageBrokerFiltersBar({
       />
 
       <div className="flex items-center gap-2 sm:w-64">
-        <Select
-          label="Country"
+        <MultiSelectFilter
+          className="flex-1"
+          allLabel="All countries"
           options={countryOptions}
-          value={filters.country}
-          onChange={(event) => onChange({ country: event.target.value })}
-          hideLabel
-          containerClassName="flex-1"
+          selected={filters.countries}
+          onChange={(nextCountries) => onChange({ countries: nextCountries })}
         />
         <Button
           variant="ghost"

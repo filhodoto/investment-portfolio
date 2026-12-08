@@ -2,14 +2,19 @@ import type { Investment, Lawyer, LawyerFilters } from '@/types/models'
 
 /** Lawyer filtering happens in memory — the directory is a small reference list. */
 export function hasLawyerCriteria(filters: LawyerFilters): boolean {
-  return filters.search !== '' || filters.country !== 'all'
+  return filters.search !== '' || filters.countries.length > 0
 }
 
 export function filterLawyers(lawyers: Lawyer[], filters: LawyerFilters): Lawyer[] {
   const term = filters.search.trim().toLowerCase()
 
   return lawyers.filter((lawyer) => {
-    if (filters.country !== 'all' && lawyer.country !== filters.country) return false
+    if (
+      filters.countries.length > 0 &&
+      (!lawyer.country || !filters.countries.includes(lawyer.country))
+    ) {
+      return false
+    }
     if (!term) return true
 
     const haystack: Array<string | null> = [

@@ -128,17 +128,18 @@ Open the printed URL, create an account, and you are in.
   operating system preference, live. An inline script in `index.html` applies the theme before first
   paint so there is no flash. Tailwind's class strategy is enabled with
   `@custom-variant dark (&:where(.dark, .dark *));` in `src/styles/globals.css`.
-- **Investments** — filter by free text, status, typology, lawyer, **country** and
-  **asking-price range**; sort by clicking the *Asking*, *Expected* or *Added* column headers.
-  Filtering and sorting are pushed to Postgres (they are part of the React Query key).
-- **Lawyers** — directory with name/email/phone/office search and a **country** filter, plus a
-  per-lawyer count of linked deals.
+- **Investments** — multi-select filters for status, typology, lawyer, estate agent and **country**,
+  plus free text and an **asking-price range**; sort by clicking the *Asking*, *Expected* or *Added*
+  column headers. Filtering and sorting are pushed to Postgres (they are part of the React Query key).
+- **Lawyers** — directory with name/email/phone/office search and a multi-select **country** filter,
+  plus a per-lawyer count of linked deals.
 - **Mortgage Brokers** — directory of brokers you can use to finance deals, with name search and a
-  **country** filter. Each broker stores a name, website, country and notes.
-- **Estate Agents** — directory with name search plus **country** and **office** filters. Each agent
-  stores a name, contact, country, website, office and notes, has its own detail page, and can be
-  linked to investments. Existing investments can be linked or unlinked from the agent's detail page
-  or its edit dialog, and every linked investment is shown as a link to its investment page.
+  multi-select **country** filter. Each broker stores a name, website, country and notes.
+- **Estate Agents** — directory with name search plus multi-select **country** and **office** filters.
+  Each agent stores a name, contact, country, website, office and notes, has its own detail page, and
+  can be linked to investments. Existing investments can be linked or unlinked from the agent's
+  detail page or its edit dialog, and every linked investment is shown as a link to its investment
+  page.
 - **Markdown notes** — investment, lawyer, mortgage-broker and estate-agent notes use a Markdown
   editor with a formatting toolbar and live preview. Notes are stored as plain Markdown in the
   existing text columns and rendered with `react-markdown`; table previews strip the formatting to
@@ -152,11 +153,12 @@ Open the printed URL, create an account, and you are in.
 
 **`estate_agents`** — `name` (required), `contact`, `country`, `website`, `office`, `notes`.
 
-**`investments`** — `title` (required), `address`, `city`, `country`, `typology`
-(`T0`–`T7+`, `House`, `Land`, `Commercial`, `Other`), `status`
-(`researching` → `visiting` → `offer_made` → `due_diligence` → `purchased` / `sold` / `rejected`),
-`asking_price`, `purchase_price`, `expected_earnings`, `area_sqm`, `lawyer_id`, `estate_agent_id`,
-`source_url`, `notes`.
+**`investments`** — `title` (required), `address`, `city`, `country`, `typology` (the DB accepts
+`T0`–`T7+`, `House`, `Land`, `Commercial`, `Other`; the UI offers `T0`–`T5`), `status` (DB values
+`researching`, `visiting`, `due_diligence`, `offer_made`, `rejected`, `purchased`, `sold`; the UI
+labels them Researching, Visited, Waiting for info, Offer made, Offer Rejected, Purchased, Not
+interested), `asking_price`, `purchase_price`, `expected_earnings`, `area_sqm`, `lawyer_id`,
+`estate_agent_id`, `source_url`, `notes`.
 
 Deleting a lawyer or estate agent sets the investment's foreign key to `NULL` — the deal keeps its
 details.

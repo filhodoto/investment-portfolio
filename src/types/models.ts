@@ -17,40 +17,50 @@ export const INVESTMENT_TYPOLOGIES = [
 ] as const
 export type InvestmentTypology = (typeof INVESTMENT_TYPOLOGIES)[number]
 
+/** The subset offered by the UI. The database still accepts the other values. */
+export const INVESTMENT_TYPOLOGY_OPTIONS = [
+  'T0',
+  'T1',
+  'T2',
+  'T3',
+  'T4',
+  'T5',
+] as const satisfies readonly InvestmentTypology[]
+
 export const INVESTMENT_STATUSES = [
   'researching',
   'visiting',
-  'offer_made',
   'due_diligence',
+  'offer_made',
+  'rejected',
   'purchased',
   'sold',
-  'rejected',
 ] as const
 export type InvestmentStatus = (typeof INVESTMENT_STATUSES)[number]
 
 export const INVESTMENT_STATUS_LABELS: Record<InvestmentStatus, string> = {
   researching: 'Researching',
-  visiting: 'Visiting',
+  visiting: 'Visited',
+  due_diligence: 'Waiting for info',
   offer_made: 'Offer made',
-  due_diligence: 'Due diligence',
+  rejected: 'Offer Rejected',
   purchased: 'Purchased',
-  sold: 'Sold',
-  rejected: 'Rejected',
+  sold: 'Not interested',
 }
 
 export const INVESTMENT_STATUS_TONES: Record<InvestmentStatus, string> = {
   researching:
     'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
   visiting: 'bg-sky-100 text-sky-700 ring-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:ring-sky-900',
-  offer_made:
-    'bg-amber-100 text-amber-800 ring-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:ring-amber-900',
   due_diligence:
     'bg-violet-100 text-violet-700 ring-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:ring-violet-900',
-  purchased:
-    'bg-emerald-100 text-emerald-700 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-900',
-  sold: 'bg-teal-100 text-teal-700 ring-teal-200 dark:bg-teal-950 dark:text-teal-300 dark:ring-teal-900',
+  offer_made:
+    'bg-amber-100 text-amber-800 ring-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:ring-amber-900',
   rejected:
     'bg-rose-100 text-rose-700 ring-rose-200 dark:bg-rose-950 dark:text-rose-300 dark:ring-rose-900',
+  purchased:
+    'bg-emerald-100 text-emerald-700 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-900',
+  sold: 'bg-slate-100 text-slate-600 ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700',
 }
 
 /** Columns the investments table can be sorted by. */
@@ -173,12 +183,16 @@ export type InvestmentInput = {
 
 export type InvestmentFilters = {
   search: string
-  typology: InvestmentTypology | 'all'
-  status: InvestmentStatus | 'all'
-  lawyerId: string | 'all' | 'none'
+  /** Empty = every status. */
+  statuses: InvestmentStatus[]
+  /** Empty = every typology. */
+  typologies: InvestmentTypology[]
+  /** Empty = every lawyer. `'none'` selects investments with no lawyer. */
+  lawyerIds: string[]
   /** Empty = every estate agent. `'none'` selects investments with no agent. */
   estateAgentIds: string[]
-  country: string | 'all'
+  /** Empty = every country. */
+  countries: string[]
   /** Free-text, debounced in the filter bar. Empty string = no bound. */
   minPrice: string
   maxPrice: string
@@ -190,22 +204,22 @@ export type InvestmentFilters = {
 export type InvestmentFilterCriteria = Pick<
   InvestmentFilters,
   | 'search'
-  | 'typology'
-  | 'status'
-  | 'lawyerId'
+  | 'statuses'
+  | 'typologies'
+  | 'lawyerIds'
   | 'estateAgentIds'
-  | 'country'
+  | 'countries'
   | 'minPrice'
   | 'maxPrice'
 >
 
 export const EMPTY_FILTERS: InvestmentFilters = {
   search: '',
-  typology: 'all',
-  status: 'all',
-  lawyerId: 'all',
+  statuses: [],
+  typologies: [],
+  lawyerIds: [],
   estateAgentIds: [],
-  country: 'all',
+  countries: [],
   minPrice: '',
   maxPrice: '',
   sort: 'created_at',
@@ -215,36 +229,36 @@ export const EMPTY_FILTERS: InvestmentFilters = {
 /** Lawyer filtering is done in memory — the directory is a small reference list. */
 export type LawyerFilters = {
   search: string
-  country: string | 'all'
+  countries: string[]
 }
 
 export const EMPTY_LAWYER_FILTERS: LawyerFilters = {
   search: '',
-  country: 'all',
+  countries: [],
 }
 
 /** Mortgage brokers are a small reference list, filtered in memory like lawyers. */
 export type MortgageBrokerFilters = {
   search: string
-  country: string | 'all'
+  countries: string[]
 }
 
 export const EMPTY_MORTGAGE_BROKER_FILTERS: MortgageBrokerFilters = {
   search: '',
-  country: 'all',
+  countries: [],
 }
 
 /** Estate agents are filtered in memory like the other reference directories. */
 export type EstateAgentFilters = {
   search: string
-  country: string | 'all'
-  office: string | 'all'
+  countries: string[]
+  offices: string[]
 }
 
 export const EMPTY_ESTATE_AGENT_FILTERS: EstateAgentFilters = {
   search: '',
-  country: 'all',
-  office: 'all',
+  countries: [],
+  offices: [],
 }
 
 /** Sort fields offered as clickable table headers, with their display labels. */

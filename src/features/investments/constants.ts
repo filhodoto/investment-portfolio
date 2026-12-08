@@ -1,7 +1,7 @@
 import {
   INVESTMENT_STATUS_LABELS,
   INVESTMENT_STATUSES,
-  INVESTMENT_TYPOLOGIES,
+  INVESTMENT_TYPOLOGY_OPTIONS,
 } from '@/types/models'
 
 /** Options for a `required` select — no "all" entry. */
@@ -10,18 +10,8 @@ export const STATUS_SELECT_OPTIONS = INVESTMENT_STATUSES.map((status) => ({
   label: INVESTMENT_STATUS_LABELS[status],
 }))
 
-export const TYPOLOGY_SELECT_OPTIONS = INVESTMENT_TYPOLOGIES.map((typology) => ({
+/** The UI only offers T0–T5; multi-select filters reuse the same list. */
+export const TYPOLOGY_SELECT_OPTIONS = INVESTMENT_TYPOLOGY_OPTIONS.map((typology) => ({
   value: typology,
   label: typology,
 }))
-
-/** Options for the filter bar, with an explicit "all" entry. */
-export const STATUS_FILTER_OPTIONS = [
-  { value: 'all', label: 'All statuses' },
-  ...STATUS_SELECT_OPTIONS,
-]
-
-export const TYPOLOGY_FILTER_OPTIONS = [
-  { value: 'all', label: 'All typologies' },
-  ...TYPOLOGY_SELECT_OPTIONS,
-]

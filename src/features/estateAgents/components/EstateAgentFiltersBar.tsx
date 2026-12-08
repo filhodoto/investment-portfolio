@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button'
-import { Select } from '@/components/ui/Input'
+import { MultiSelectFilter } from '@/components/ui/MultiSelectFilter'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { hasEstateAgentCriteria } from '@/features/estateAgents/filters'
 import { EMPTY_ESTATE_AGENT_FILTERS, type EstateAgentFilters } from '@/types/models'
@@ -22,14 +22,14 @@ export function EstateAgentFiltersBar({
   onChange,
 }: EstateAgentFiltersBarProps) {
   const countryOptions = [
-    { value: 'all', label: 'All countries' },
-    ...countries.map((country) => ({ value: country, label: country })),
-  ]
+    ...filters.countries.filter((country) => !countries.includes(country)),
+    ...countries,
+  ].map((country) => ({ value: country, label: country }))
 
   const officeOptions = [
-    { value: 'all', label: 'All offices' },
-    ...offices.map((office) => ({ value: office, label: office })),
-  ]
+    ...filters.offices.filter((office) => !offices.includes(office)),
+    ...offices,
+  ].map((office) => ({ value: office, label: office }))
 
   return (
     <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-4 lg:flex-row lg:items-center lg:px-5 dark:border-slate-800">
@@ -42,21 +42,19 @@ export function EstateAgentFiltersBar({
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <Select
-          label="Country"
+        <MultiSelectFilter
+          className="w-44"
+          allLabel="All countries"
           options={countryOptions}
-          value={filters.country}
-          onChange={(event) => onChange({ country: event.target.value })}
-          hideLabel
-          containerClassName="w-44"
+          selected={filters.countries}
+          onChange={(nextCountries) => onChange({ countries: nextCountries })}
         />
-        <Select
-          label="Office"
+        <MultiSelectFilter
+          className="w-44"
+          allLabel="All offices"
           options={officeOptions}
-          value={filters.office}
-          onChange={(event) => onChange({ office: event.target.value })}
-          hideLabel
-          containerClassName="w-44"
+          selected={filters.offices}
+          onChange={(nextOffices) => onChange({ offices: nextOffices })}
         />
         <Button
           variant="ghost"

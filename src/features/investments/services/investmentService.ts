@@ -14,16 +14,26 @@ export async function listInvestments(filters: InvestmentFilters): Promise<Inves
   if (term) {
     query = query.or(`title.ilike.%${term}%,address.ilike.%${term}%,city.ilike.%${term}%`)
   }
-  if (filters.typology !== 'all') {
-    query = query.eq('typology', filters.typology)
+  if (filters.typologies.length > 0) {
+    query = query.in('typology', filters.typologies)
   }
-  if (filters.status !== 'all') {
-    query = query.eq('status', filters.status)
+  if (filters.statuses.length > 0) {
+    query = query.in('status', filters.statuses)
   }
-  if (filters.lawyerId === 'none') {
-    query = query.is('lawyer_id', null)
-  } else if (filters.lawyerId !== 'all') {
-    query = query.eq('lawyer_id', filters.lawyerId)
+
+  // Lawyer supports multiple selections. An empty selection means "any lawyer";
+  // the `'none'` sentinel matches investments without a lawyer.
+  if (filters.lawyerIds.length > 0) {
+    const includesNone = filters.lawyerIds.includes('none')
+    const lawyerIds = filters.lawyerIds.filter((value) => value !== 'none')
+
+    if (includesNone && lawyerIds.length > 0) {
+      query = query.or(`lawyer_id.is.null,lawyer_id.in.(${lawyerIds.join(',')})`)
+    } else if (includesNone) {
+      query = query.is('lawyer_id', null)
+    } else {
+      query = query.in('lawyer_id', lawyerIds)
+    }
   }
 
   // Estate agents support multi-select. An empty selection means "any agent";
@@ -43,8 +53,8 @@ export async function listInvestments(filters: InvestmentFilters): Promise<Inves
     }
   }
 
-  if (filters.country !== 'all') {
-    query = query.eq('country', filters.country)
+  if (filters.countries.length > 0) {
+    query = query.in('country', filters.countries)
   }
 
   // Price range applies to the asking price. Rows without one are excluded,

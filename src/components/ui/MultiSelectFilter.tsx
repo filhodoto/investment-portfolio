@@ -2,24 +2,35 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { controlClasses } from '@/components/ui/control-classes'
 import { cn } from '@/lib/utils'
-import type { EstateAgent } from '@/types/models'
 
-export interface EstateAgentMultiFilterProps {
-  agents: EstateAgent[]
-  /** Selected estate agent ids, plus the `'none'` sentinel for unassigned. */
+export interface MultiSelectOption {
+  value: string
+  label: string
+}
+
+export interface MultiSelectFilterProps {
+  /** Text shown on the trigger when nothing is selected, e.g. "All statuses". */
+  allLabel: string
+  options: MultiSelectOption[]
   selected: string[]
   onChange: (values: string[]) => void
+  /** Optional option pinned above the list, e.g. "No lawyer assigned". */
+  noneOption?: MultiSelectOption
+  className?: string
 }
 
 /**
- * Checkbox dropdown used by the investment filter bar. It stays open while
- * options are toggled, so several estate agents can be picked in one go.
+ * Checkbox dropdown shared by every filter bar. It stays open while options are
+ * toggled, so several values can be picked in one go.
  */
-export function EstateAgentMultiFilter({
-  agents,
+export function MultiSelectFilter({
+  allLabel,
+  options,
   selected,
   onChange,
-}: EstateAgentMultiFilterProps) {
+  noneOption,
+  className,
+}: MultiSelectFilterProps) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -44,13 +55,14 @@ export function EstateAgentMultiFilter({
   }, [open])
 
   const label = useMemo(() => {
-    if (selected.length === 0) return 'All estate agents'
+    if (selected.length === 0) return allLabel
     if (selected.length === 1) {
-      if (selected[0] === 'none') return 'No estate agent'
-      return agents.find((agent) => agent.id === selected[0])?.name ?? '1 estate agent'
+      const value = selected[0]
+      if (noneOption?.value === value) return noneOption.label
+      return options.find((option) => option.value === value)?.label ?? '1 selected'
     }
     return `${selected.length} selected`
-  }, [agents, selected])
+  }, [allLabel, noneOption, options, selected])
 
   const toggle = (value: string) => {
     onChange(
@@ -61,12 +73,13 @@ export function EstateAgentMultiFilter({
   }
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className={cn('relative', className)}>
       <button
         type="button"
         onClick={() => setOpen((previous) => !previous)}
         aria-expanded={open}
         aria-haspopup="true"
+        aria-label={allLabel}
         className={controlClasses({
           className: 'flex items-center justify-between gap-2 px-3 text-left',
         })}
@@ -92,35 +105,39 @@ export function EstateAgentMultiFilter({
       {open && (
         <div
           role="group"
-          aria-label="Filter by estate agent"
+          aria-label={allLabel}
           className="absolute z-20 mt-1 max-h-72 w-full min-w-56 overflow-y-auto rounded-lg bg-white p-1 shadow-lg ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700"
         >
-          <label className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
-            <input
-              type="checkbox"
-              checked={selected.includes('none')}
-              onChange={() => toggle('none')}
-              className="size-4 accent-indigo-600"
-            />
-            No estate agent assigned
-          </label>
+          {noneOption && (
+            <>
+              <label className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
+                <input
+                  type="checkbox"
+                  checked={selected.includes(noneOption.value)}
+                  onChange={() => toggle(noneOption.value)}
+                  className="size-4 accent-indigo-600"
+                />
+                {noneOption.label}
+              </label>
 
-          {agents.length > 0 && (
-            <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
+              {options.length > 0 && (
+                <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
+              )}
+            </>
           )}
 
-          {agents.map((agent) => (
+          {options.map((option) => (
             <label
-              key={agent.id}
+              key={option.value}
               className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <input
                 type="checkbox"
-                checked={selected.includes(agent.id)}
-                onChange={() => toggle(agent.id)}
+                checked={selected.includes(option.value)}
+                onChange={() => toggle(option.value)}
                 className="size-4 accent-indigo-600"
               />
-              <span className="truncate">{agent.name}</span>
+              <span className="truncate">{option.label}</span>
             </label>
           ))}
 
