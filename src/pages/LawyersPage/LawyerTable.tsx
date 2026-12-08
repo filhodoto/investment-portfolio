@@ -96,7 +96,9 @@ export function LawyerTable({
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums">
                   {count > 0 ? (
-                    <span className="font-medium text-indigo-600 dark:text-indigo-400">{count}</span>
+                    <span className="font-medium text-indigo-600 dark:text-indigo-400">
+                      {count}
+                    </span>
                   ) : (
                     <span className="text-slate-400 dark:text-slate-500">0</span>
                   )}
@@ -122,8 +124,8 @@ export function LawyerTable({
         </tbody>
       </table>
       <CardBody className="border-t border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        Showing {lawyers.length} of {totalCount} lawyers. Deleting a lawyer keeps their investments —
-        the link is simply cleared.
+        Showing {lawyers.length} of {totalCount} lawyers. Deleting a lawyer keeps their investments
+        — the link is simply cleared.
       </CardBody>
     </div>
   )

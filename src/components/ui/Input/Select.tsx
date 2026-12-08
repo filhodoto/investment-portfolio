@@ -91,19 +91,14 @@ export function Select({
       setPosition({
         left: rect.left,
         width: Math.max(rect.width, 160),
-        ...(openUp
-          ? { bottom: window.innerHeight - rect.top + 6 }
-          : { top: rect.bottom + 6 }),
+        ...(openUp ? { bottom: window.innerHeight - rect.top + 6 } : { top: rect.bottom + 6 }),
       })
     }
 
     updatePosition()
     const onPointerDown = (event: MouseEvent) => {
       const target = event.target as Node
-      if (
-        !containerRef.current?.contains(target) &&
-        !listRef.current?.contains(target)
-      ) {
+      if (!containerRef.current?.contains(target) && !listRef.current?.contains(target)) {
         setOpen(false)
       }
     }
@@ -217,10 +212,7 @@ export function Select({
           onKeyDown={handleKeyDown}
           className={controlClasses({
             invalid: Boolean(error),
-            className: cn(
-              'flex items-center justify-between gap-2 pr-9 pl-3 text-left',
-              className,
-            ),
+            className: cn('flex items-center justify-between gap-2 pr-9 pl-3 text-left', className),
           })}
         >
           <span className={cn('truncate', !selectedOption && 'text-slate-400 dark:text-slate-500')}>

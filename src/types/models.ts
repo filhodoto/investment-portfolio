@@ -51,7 +51,8 @@ export const INVESTMENT_STATUS_LABELS: Record<InvestmentStatus, string> = {
 export const INVESTMENT_STATUS_TONES: Record<InvestmentStatus, string> = {
   researching:
     'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
-  visiting: 'bg-sky-100 text-sky-700 ring-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:ring-sky-900',
+  visiting:
+    'bg-sky-100 text-sky-700 ring-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:ring-sky-900',
   due_diligence:
     'bg-violet-100 text-violet-700 ring-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:ring-violet-900',
   offer_made:

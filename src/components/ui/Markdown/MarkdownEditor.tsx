@@ -88,13 +88,7 @@ export function MarkdownEditor({
   }
 
   return (
-    <FieldShell
-      label={label}
-      htmlFor={id}
-      hint={hint}
-      error={error}
-      className={containerClassName}
-    >
+    <FieldShell label={label} htmlFor={id} hint={hint} error={error} className={containerClassName}>
       <div
         className={cn(
           'overflow-hidden rounded-lg bg-white shadow-xs ring-1 ring-slate-300 ring-inset focus-within:ring-2 focus-within:ring-indigo-600 dark:bg-slate-900 dark:ring-slate-700',
@@ -177,7 +171,8 @@ export function MarkdownEditor({
               aria-pressed={mode === 'write'}
               className={cn(
                 TOOLBAR_BUTTON_CLASSES,
-                mode === 'write' && 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100',
+                mode === 'write' &&
+                  'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100',
               )}
             >
               Write

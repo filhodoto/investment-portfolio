@@ -43,9 +43,7 @@ export async function listInvestments(filters: InvestmentFilters): Promise<Inves
     const agentIds = filters.estateAgentIds.filter((value) => value !== 'none')
 
     if (includesNone && agentIds.length > 0) {
-      query = query.or(
-        `estate_agent_id.is.null,estate_agent_id.in.(${agentIds.join(',')})`,
-      )
+      query = query.or(`estate_agent_id.is.null,estate_agent_id.in.(${agentIds.join(',')})`)
     } else if (includesNone) {
       query = query.is('estate_agent_id', null)
     } else {
@@ -100,7 +98,12 @@ export async function createInvestment(input: InvestmentInput): Promise<Investme
 }
 
 export async function updateInvestment(id: string, input: InvestmentInput): Promise<Investment> {
-  const { data, error } = await supabase.from(TABLE).update(input).eq('id', id).select(SELECT).single()
+  const { data, error } = await supabase
+    .from(TABLE)
+    .update(input)
+    .eq('id', id)
+    .select(SELECT)
+    .single()
   if (error) throw error
   return data as Investment
 }

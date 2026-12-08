@@ -29,9 +29,7 @@ export function MortgageBrokerForm({
   onSubmit,
   onCancel,
 }: MortgageBrokerFormProps) {
-  const [form, setForm] = useState<MortgageBrokerFormState>(() =>
-    toMortgageBrokerFormState(broker),
-  )
+  const [form, setForm] = useState<MortgageBrokerFormState>(() => toMortgageBrokerFormState(broker))
   const [errors, setErrors] = useState<MortgageBrokerFormErrors>({})
   const [submitError, setSubmitError] = useState<string | null>(null)
 

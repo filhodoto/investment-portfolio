@@ -41,8 +41,14 @@ export function InvestmentsPage() {
 
   // Text entry is debounced for the query; the inputs themselves stay instant.
   const queryFilters = useInvestmentQueryFilters(filters)
-  const { data: investments, isLoading, isError, error, refetch, isFetching } =
-    useInvestments(queryFilters)
+  const {
+    data: investments,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useInvestments(queryFilters)
   const { data: lawyers = [] } = useLawyers()
   const { data: estateAgents = [] } = useEstateAgents()
   const { data: countries = [] } = useInvestmentCountries()
@@ -169,7 +175,9 @@ export function InvestmentsPage() {
         onClose={closeForm}
         size="lg"
         title={editing ? 'Edit investment' : 'New investment'}
-        description={editing ? editing.title : 'File the details of a property you are considering.'}
+        description={
+          editing ? editing.title : 'File the details of a property you are considering.'
+        }
       >
         <InvestmentForm
           investment={editing}

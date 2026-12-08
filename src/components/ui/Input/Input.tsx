@@ -34,7 +34,10 @@ export function Input({
       <input
         id={id}
         aria-invalid={Boolean(error)}
-        className={controlClasses({ invalid: Boolean(error), className: `px-3 ${className ?? ''}` })}
+        className={controlClasses({
+          invalid: Boolean(error),
+          className: `px-3 ${className ?? ''}`,
+        })}
         {...props}
       />
     </FieldShell>

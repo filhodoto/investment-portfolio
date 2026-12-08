@@ -1,4 +1,8 @@
-import { EMPTY_FILTERS, type InvestmentFilterCriteria, type InvestmentFilters } from '@/types/models'
+import {
+  EMPTY_FILTERS,
+  type InvestmentFilterCriteria,
+  type InvestmentFilters,
+} from '@/types/models'
 
 /** The criteria a "Clear filters" action resets. Sorting is intentionally excluded. */
 const EMPTY_CRITERIA: InvestmentFilterCriteria = {

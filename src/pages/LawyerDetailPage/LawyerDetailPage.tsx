@@ -11,11 +11,7 @@ import { Markdown } from '@/components/ui/Markdown'
 import { ConfirmDialog, Modal } from '@/components/ui/Modal'
 import { LoadingState } from '@/components/ui/Spinner'
 import { LawyerForm } from '@/features/lawyers/components/LawyerForm'
-import {
-  useDeleteLawyer,
-  useLawyer,
-  useUpdateLawyer,
-} from '@/features/lawyers/hooks/useLawyers'
+import { useDeleteLawyer, useLawyer, useUpdateLawyer } from '@/features/lawyers/hooks/useLawyers'
 import { useInvestments } from '@/features/investments/hooks/useInvestments'
 import { formatDate, toErrorMessage } from '@/lib/utils'
 import { DetailRow } from '@/pages/InvestmentDetailPage/DetailRow'

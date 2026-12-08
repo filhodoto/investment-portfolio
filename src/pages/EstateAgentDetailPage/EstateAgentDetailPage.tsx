@@ -18,7 +18,10 @@ import {
   useEstateAgent,
   useUpdateEstateAgent,
 } from '@/features/estateAgents/hooks/useEstateAgents'
-import { useAssignEstateAgentToInvestments, useInvestments } from '@/features/investments/hooks/useInvestments'
+import {
+  useAssignEstateAgentToInvestments,
+  useInvestments,
+} from '@/features/investments/hooks/useInvestments'
 import { formatDate, toErrorMessage } from '@/lib/utils'
 import { DetailRow } from '@/pages/InvestmentDetailPage/DetailRow'
 import { EMPTY_FILTERS, type EstateAgentInput } from '@/types/models'

@@ -92,13 +92,7 @@ export function EstateAgentInvestmentsEditor({
             ? 'No investments linked'
             : `${linkedInvestments.length} linked`}
         </p>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={openAdd}
-          disabled={disabled}
-        >
+        <Button type="button" variant="secondary" size="sm" onClick={openAdd} disabled={disabled}>
           Add investments
         </Button>
       </div>

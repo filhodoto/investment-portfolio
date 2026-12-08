@@ -1,7 +1,12 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { AuthContext, type AuthContextValue, type AuthStatus, type SignUpResult } from '@/features/auth/auth-context'
+import {
+  AuthContext,
+  type AuthContextValue,
+  type AuthStatus,
+  type SignUpResult,
+} from '@/features/auth/auth-context'
 import { queryClient } from '@/lib/queryClient'
 import { supabase } from '@/lib/supabaseClient'
 

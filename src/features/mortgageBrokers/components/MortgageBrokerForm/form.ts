@@ -9,9 +9,7 @@ export interface MortgageBrokerFormState {
 
 export type MortgageBrokerFormErrors = Partial<Record<keyof MortgageBrokerFormState, string>>
 
-export function toMortgageBrokerFormState(
-  broker?: MortgageBroker | null,
-): MortgageBrokerFormState {
+export function toMortgageBrokerFormState(broker?: MortgageBroker | null): MortgageBrokerFormState {
   return {
     name: broker?.name ?? '',
     website: broker?.website ?? '',

@@ -27,6 +27,7 @@ supabase/.branches
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
 .DS_Store
 *.suo
@@ -34,3 +35,6 @@ supabase/.branches
 *.njsproj
 *.sln
 *.sw?
+
+# Husky internal
+.husky/_/

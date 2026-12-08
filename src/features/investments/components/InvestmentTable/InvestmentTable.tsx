@@ -88,7 +88,8 @@ export function InvestmentTable({
                   {investment.title}
                 </Link>
                 <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-                  {[investment.address, investment.city].filter(Boolean).join(', ') || 'No location'}
+                  {[investment.address, investment.city].filter(Boolean).join(', ') ||
+                    'No location'}
                   {investment.area_sqm ? ` · ${formatArea(investment.area_sqm)}` : ''}
                 </p>
               </td>
@@ -99,7 +100,9 @@ export function InvestmentTable({
                 <InvestmentStatusBadge status={investment.status} />
               </td>
               <td className="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
-                {investment.country || <span className="text-slate-400 dark:text-slate-500">—</span>}
+                {investment.country || (
+                  <span className="text-slate-400 dark:text-slate-500">—</span>
+                )}
               </td>
               <td className="px-4 py-3 text-right whitespace-nowrap tabular-nums text-slate-700 dark:text-slate-300">
                 {formatCurrency(investment.asking_price)}

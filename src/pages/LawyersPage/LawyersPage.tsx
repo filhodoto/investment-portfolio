@@ -155,8 +155,8 @@ export function LawyersPage() {
         title="Delete lawyer"
         message={
           <>
-            Delete <strong>{pendingDelete?.name}</strong>? Investments linked to them will keep their
-            details but lose the lawyer association.
+            Delete <strong>{pendingDelete?.name}</strong>? Investments linked to them will keep
+            their details but lose the lawyer association.
           </>
         }
         loading={deleteLawyer.isPending}

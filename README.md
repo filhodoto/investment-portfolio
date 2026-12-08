@@ -8,15 +8,15 @@ all authorization is enforced by Row Level Security policies in the database.
 
 ## Stack
 
-| Concern | Choice |
-| --- | --- |
-| Build tool | Vite + React 19 + TypeScript |
-| Styling | Tailwind CSS v4 (CSS-first config, Vite plugin) |
-| Routing | React Router |
-| Server state | TanStack React Query |
-| Markdown | `react-markdown` + `remark-gfm` (rendering) |
-| Backend / DB | Supabase (PostgREST + Postgres RLS + Auth) |
-| Schema | Supabase CLI migrations in `supabase/migrations/` |
+| Concern      | Choice                                            |
+| ------------ | ------------------------------------------------- |
+| Build tool   | Vite + React 19 + TypeScript                      |
+| Styling      | Tailwind CSS v4 (CSS-first config, Vite plugin)   |
+| Routing      | React Router                                      |
+| Server state | TanStack React Query                              |
+| Markdown     | `react-markdown` + `remark-gfm` (rendering)       |
+| Backend / DB | Supabase (PostgREST + Postgres RLS + Auth)        |
+| Schema       | Supabase CLI migrations in `supabase/migrations/` |
 
 ## Architecture
 
@@ -107,16 +107,16 @@ Open the printed URL, create an account, and you are in.
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Typecheck (`tsc -b`) and build for production |
-| `npm run preview` | Preview the production build |
-| `npm run typecheck` | Typecheck only |
-| `npm run lint` | Lint with oxlint |
-| `npm run db:push` | Push migrations to the linked Supabase project |
-| `npm run db:start` / `db:reset` | Run the local Supabase stack (requires Docker) |
-| `npm run db:types` | Regenerate `src/types/database.types.ts` from the **linked** project |
+| Script                          | Description                                                          |
+| ------------------------------- | -------------------------------------------------------------------- |
+| `npm run dev`                   | Start the Vite dev server                                            |
+| `npm run build`                 | Typecheck (`tsc -b`) and build for production                        |
+| `npm run preview`               | Preview the production build                                         |
+| `npm run typecheck`             | Typecheck only                                                       |
+| `npm run lint`                  | Lint with oxlint                                                     |
+| `npm run db:push`               | Push migrations to the linked Supabase project                       |
+| `npm run db:start` / `db:reset` | Run the local Supabase stack (requires Docker)                       |
+| `npm run db:types`              | Regenerate `src/types/database.types.ts` from the **linked** project |
 
 > The project uses **pnpm** (`pnpm-lock.yaml`, `pnpm-workspace.yaml`). `pnpm run <script>` or
 > `pnpm <script>` works for every entry above.
@@ -129,7 +129,7 @@ Open the printed URL, create an account, and you are in.
   paint so there is no flash. Tailwind's class strategy is enabled with
   `@custom-variant dark (&:where(.dark, .dark *));` in `src/styles/globals.css`.
 - **Investments** — multi-select filters for status, typology, lawyer, estate agent and **country**,
-  plus free text and an **asking-price range**; sort by clicking the *Asking* or *Added* column
+  plus free text and an **asking-price range**; sort by clicking the _Asking_ or _Added_ column
   headers. Filtering and sorting are pushed to Postgres (they are part of the React Query key).
 - **Lawyers** — directory with name/email/phone/office search and a multi-select **country** filter,
   plus a per-lawyer count of linked deals. Each lawyer has a detail page listing their contact
@@ -166,15 +166,15 @@ details.
 
 ### Migrations
 
-| File | Contents |
-| --- | --- |
-| `20260115000000_init.sql` | Tables, indexes, `updated_at` triggers, RLS policies |
-| `20261017000000_lawyers_country.sql` | Adds nullable `lawyers.country` + index (additive) |
-| `20261111000000_investments_country_index.sql` | Adds an index for the investments country filter (additive) |
-| `20261111000001_mortgage_brokers.sql` | Adds the `mortgage_brokers` directory table + RLS (additive) |
-| `20261208000000_estate_agents.sql` | Adds the `estate_agents` directory table, links investments via `estate_agent_id`, RLS (additive) |
-| `20261208000001_seed_estate_agent.sql` | Copies the existing `vaia58@hotmail.*` lawyer into `estate_agents` (idempotent) |
-| `20261208000002_drop_expected_earnings.sql` | Drops the unused `investments.expected_earnings` column |
+| File                                           | Contents                                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `20260115000000_init.sql`                      | Tables, indexes, `updated_at` triggers, RLS policies                                              |
+| `20261017000000_lawyers_country.sql`           | Adds nullable `lawyers.country` + index (additive)                                                |
+| `20261111000000_investments_country_index.sql` | Adds an index for the investments country filter (additive)                                       |
+| `20261111000001_mortgage_brokers.sql`          | Adds the `mortgage_brokers` directory table + RLS (additive)                                      |
+| `20261208000000_estate_agents.sql`             | Adds the `estate_agents` directory table, links investments via `estate_agent_id`, RLS (additive) |
+| `20261208000001_seed_estate_agent.sql`         | Copies the existing `vaia58@hotmail.*` lawyer into `estate_agents` (idempotent)                   |
+| `20261208000002_drop_expected_earnings.sql`    | Drops the unused `investments.expected_earnings` column                                           |
 
 ### Adding a migration later
 

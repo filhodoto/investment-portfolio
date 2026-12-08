@@ -58,10 +58,7 @@ export function EstateAgentsPage() {
   )
   const countries = useMemo(() => collectEstateAgentCountries(agents ?? []), [agents])
   const offices = useMemo(() => collectEstateAgentOffices(agents ?? []), [agents])
-  const visibleAgents = useMemo(
-    () => filterEstateAgents(agents ?? [], filters),
-    [agents, filters],
-  )
+  const visibleAgents = useMemo(() => filterEstateAgents(agents ?? [], filters), [agents, filters])
 
   // Investments for the agent currently open in the edit modal.
   const editingLinkedInvestments = useMemo(
@@ -194,8 +191,8 @@ export function EstateAgentsPage() {
         title="Delete estate agent"
         message={
           <>
-            Delete <strong>{pendingDelete?.name}</strong>? Investments linked to them will keep their
-            details but lose the estate agent association.
+            Delete <strong>{pendingDelete?.name}</strong>? Investments linked to them will keep
+            their details but lose the estate agent association.
           </>
         }
         loading={deleteAgent.isPending}

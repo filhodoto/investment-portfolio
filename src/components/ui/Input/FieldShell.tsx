@@ -28,7 +28,10 @@ export function FieldShell({
     <div className={cn('flex flex-col gap-1.5', className)}>
       <label
         htmlFor={htmlFor}
-        className={cn('text-sm font-medium text-slate-700 dark:text-slate-300', hideLabel && 'sr-only')}
+        className={cn(
+          'text-sm font-medium text-slate-700 dark:text-slate-300',
+          hideLabel && 'sr-only',
+        )}
       >
         {label}
         {required && <span className="ml-0.5 text-rose-500 dark:text-rose-400">*</span>}

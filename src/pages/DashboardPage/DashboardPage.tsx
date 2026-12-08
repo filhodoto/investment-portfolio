@@ -19,18 +19,12 @@ export function DashboardPage() {
   const { data: lawyers } = useLawyers()
 
   if (isLoading) return <LoadingState label="Loading dashboard…" />
-  if (isError) return <ErrorState description={toErrorMessage(error)} onRetry={() => void refetch()} />
+  if (isError)
+    return <ErrorState description={toErrorMessage(error)} onRetry={() => void refetch()} />
 
   const all = investments ?? []
-  const {
-    active,
-    pipelineValue,
-    owned,
-    capitalInvested,
-    byStatus,
-    recent,
-    withoutLawyer,
-  } = computeDashboardStats(all)
+  const { active, pipelineValue, owned, capitalInvested, byStatus, recent, withoutLawyer } =
+    computeDashboardStats(all)
 
   return (
     <>

@@ -113,7 +113,9 @@ export function MortgageBrokersPage() {
           <ErrorState description={toErrorMessage(error)} onRetry={() => void refetch()} />
         ) : visibleBrokers.length === 0 ? (
           <EmptyState
-            title={hasCriteria ? 'No mortgage brokers match your filters' : 'No mortgage brokers yet'}
+            title={
+              hasCriteria ? 'No mortgage brokers match your filters' : 'No mortgage brokers yet'
+            }
             description={
               hasCriteria
                 ? 'Try a different name or country.'

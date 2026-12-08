@@ -21,10 +21,7 @@ export async function createEstateAgent(input: EstateAgentInput): Promise<Estate
   return data as EstateAgent
 }
 
-export async function updateEstateAgent(
-  id: string,
-  input: EstateAgentInput,
-): Promise<EstateAgent> {
+export async function updateEstateAgent(id: string, input: EstateAgentInput): Promise<EstateAgent> {
   const { data, error } = await supabase.from(TABLE).update(input).eq('id', id).select('*').single()
   if (error) throw error
   return data as EstateAgent

@@ -80,9 +80,7 @@ export function MultiSelectFilter({
 
   const toggle = (value: string) => {
     onChange(
-      selected.includes(value)
-        ? selected.filter((item) => item !== value)
-        : [...selected, value],
+      selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value],
     )
   }
 

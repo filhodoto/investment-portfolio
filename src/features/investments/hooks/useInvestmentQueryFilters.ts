@@ -8,7 +8,10 @@ import type { InvestmentFilters } from '@/types/models'
  * round-trips (free-text search and the price bounds) are debounced, so select
  * changes and column sorting still apply instantly.
  */
-export function useInvestmentQueryFilters(filters: InvestmentFilters, delay = 350): InvestmentFilters {
+export function useInvestmentQueryFilters(
+  filters: InvestmentFilters,
+  delay = 350,
+): InvestmentFilters {
   // Memoised on primitives so an unrelated re-render does not restart the timer.
   const textCriteria = useMemo(
     () => ({ search: filters.search, minPrice: filters.minPrice, maxPrice: filters.maxPrice }),

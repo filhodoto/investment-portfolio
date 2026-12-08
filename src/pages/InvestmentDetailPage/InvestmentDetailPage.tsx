@@ -94,7 +94,10 @@ export function InvestmentDetailPage() {
 
       <div className="grid gap-5 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader title="Deal details" actions={<InvestmentStatusBadge status={investment.status} />} />
+          <CardHeader
+            title="Deal details"
+            actions={<InvestmentStatusBadge status={investment.status} />}
+          />
           <CardBody>
             <dl className="grid gap-x-8 sm:grid-cols-2">
               <DetailRow label="Typology">{investment.typology}</DetailRow>
